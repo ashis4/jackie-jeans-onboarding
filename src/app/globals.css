@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #1C2B3A;
+  --color-bone: #F7F3EC;
+  --color-rivet: #C77B4A;
+  --color-wash: #3D5A73;
+  --color-thread: #8A8478;
+  --color-ink-soft: #2A3B4D;
+  --color-bone-deep: #EFE9DD;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-bone: var(--color-bone);
+  --color-rivet: var(--color-rivet);
+  --color-wash: var(--color-wash);
+  --color-thread: var(--color-thread);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-bone-deep: var(--color-bone-deep);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+/* Visible keyboard focus, never removed */
+:focus-visible {
+  outline: 2px solid var(--color-rivet);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Stitched seam progress indicator */
+.seam-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-bone-deep);
+  overflow: hidden;
+}
+
+.seam-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-thread) 0px,
+    var(--color-thread) 4px,
+    transparent 4px,
+    transparent 9px
+  );
+  opacity: 0.35;
+}
+
+.seam-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: var(--color-rivet);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.35) 0px,
+    rgba(255, 255, 255, 0.35) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  70% { transform: scale(1.4); opacity: 0; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.listening-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
